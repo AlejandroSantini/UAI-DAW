@@ -1,0 +1,252 @@
+/* portada.css - Newspaper front page styling */
+/* Mobile‑first approach */
+
+/* Design tokens */
+:root {
+  --font-primary: 'Inter', sans-serif;
+  --color-bg: #f5f7fa;
+  --color-primary: #0d3b66;        /* deep blue */
+  --color-accent: #f95738;         /* vivid orange */
+  --color-text: #2c2c2c;
+  --color-muted: #777;
+  --color-card-bg: rgba(255, 255, 255, 0.85);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.07);
+  --radius: 8px;
+}
+
+/* Reset default margin/padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.time {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.nav-desktop {
+  display: none; /* hidden on mobile */
+  gap: 1rem;
+}
+
+.nav-desktop a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.hamburger {
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* ---------- Main ---------- */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* Featured story – occupies full width on mobile */
+.featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-story {
+  background: var(--color-card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.story-body {
+  padding: 1rem;
+}
+
+.story-title {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+}
+
+.story-excerpt {
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+  color: var(--color-muted);
+}
+
+.read-more {
+  text-decoration: none;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Secondary section */
+.secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stories {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.mini-story {
+  background: var(--color-card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mini-title {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.ads {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.ad {
+  background: var(--color-primary);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--color-primary);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- Tablet (≥600px) ---------- */
+@media (min-width: 600px) {
+  .site-header {
+    padding: 1rem 2rem;
+  }
+
+  .nav-desktop {
+    display: flex;
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  .main-content {
+    padding: 1.5rem 2rem;
+  }
+
+  .featured {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .featured-story {
+    flex: 2;
+    flex-direction: row;
+  }
+
+  .story-image {
+    width: 50%;
+    height: auto;
+  }
+
+  .story-body {
+    flex: 1;
+    padding: 1.5rem;
+  }
+
+  .secondary {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .stories {
+    flex: 3;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .ads {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* ---------- Desktop (≥1024px) ---------- */
+@media (min-width: 1024px) {
+  .main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .featured-story {
+    height: 500px;
+  }
+
+  .story-image {
+    width: 60%;
+  }
+
+  .stories {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
