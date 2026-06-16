@@ -61,6 +61,19 @@ body {
   font-size: 0.95rem;
 }
 
+.nav-desktop.show {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 60px; /* Below header */
+  left: 0;
+  width: 100%;
+  background: var(--color-primary);
+  padding: 1rem;
+  z-index: 10;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
 .hamburger {
   font-size: 1.8rem;
   cursor: pointer;

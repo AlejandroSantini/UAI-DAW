@@ -22,6 +22,7 @@
                 <a href="#">Deportes</a>
                 <a href="#">Cultura</a>
                 <a href="#">Tecnología</a>
+                <a href="subscription.html" style="color: var(--color-accent); font-weight: 700;">Suscribirse</a>
             </nav>
             <div class="hamburger" aria-label="Menú" role="button">&#9776;</div>
         </div>
@@ -71,5 +72,16 @@
         <p>&copy; 2026 DiarioUAI – Todos los derechos reservados.</p>
         <p>Trabajo Práctico – Flexbox – UAI DAW</p>
     </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const nav = document.querySelector('.nav-desktop');
+            if(hamburger && nav) {
+                hamburger.addEventListener('click', () => {
+                    nav.classList.toggle('show');
+                });
+            }
+        });
+    </script>
 </body>
 </html>
