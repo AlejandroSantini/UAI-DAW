@@ -1,7 +1,4 @@
-// rickandmorty.js - Lógica para obtener y filtrar personajes de Rick & Morty
-
 document.addEventListener('DOMContentLoaded', () => {
-  const btnGetAll = document.getElementById('btn-get-all');
   const filtersForm = document.getElementById('filters-form');
   const charactersContainer = document.getElementById('characters-container');
   const loadingContainer = document.getElementById('loading-container');
@@ -9,16 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const BASE_URL = 'https://rickandmortyapi.com/api/character';
 
-  // Obtener todos los personajes al hacer click en el botón correspondiente
-  btnGetAll.addEventListener('click', () => {
-    fetchCharacters(BASE_URL);
-  });
-
-  // Enviar formulario con filtros
+  // Enviar formulario con filtros (si están vacíos, trae todos)
   filtersForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    // Obtener valores de los inputs
     const name = document.getElementById('filter-name').value.trim();
     const status = document.getElementById('filter-status').value.trim();
     const species = document.getElementById('filter-species').value.trim();
@@ -39,14 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Función principal para hacer la consulta a la API
   async function fetchCharacters(url) {
-    // Limpiar pantalla y mostrar cargando
     clearPrevious();
     loadingContainer.classList.remove('hidden');
 
     try {
       const response = await fetch(url);
       
-      // Si la respuesta no es exitosa (por ejemplo, si da 404 porque no hay coincidencias)
+      // Si la respuesta no es exitosa
       if (!response.ok) {
         if (response.status === 404) {
           throw new Error('No se encontraron personajes con los filtros especificados.');
