@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rick & Morty - Buscador de Personajes</title>
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Hojas de estilo -->
+  <link rel="stylesheet" href="rickandmorty.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Enlace de navegación de retorno -->
+    <div class="back-link">
+      <a href="index.html">← Volver al Portal de Noticias</a>
+    </div>
+
+    <!-- Encabezado de la página -->
+    <header>
+      <h1>Buscador de Rick & Morty</h1>
+      <p>Trabajo Práctico Clase 11 - Desarrollo de Aplicaciones Web (UAI)</p>
+    </header>
+
+    <!-- Panel de controles y filtros -->
+    <section class="controls-panel">
+      <!-- Botón para obtener todos -->
+      <div class="get-all-section">
+        <button id="btn-get-all" class="btn-primary" type="button">
+          Obtener Todos los Personajes
+        </button>
+      </div>
+
+      <!-- Formulario para buscar por filtros -->
+      <form id="filters-form" class="filters-form">
+        <h3>Buscar con filtros</h3>
+        
+        <div class="form-grid">
+          <!-- Filtro: Name -->
+          <div class="form-group">
+            <label for="filter-name">Nombre</label>
+            <input type="text" id="filter-name" placeholder="Ej: Rick, Morty...">
+          </div>
+
+          <!-- Filtro: Status -->
+          <div class="form-group">
+            <label for="filter-status">Estado</label>
+            <input type="text" id="filter-status" placeholder="alive, dead, unknown">
+          </div>
+
+          <!-- Filtro: Species -->
+          <div class="form-group">
+            <label for="filter-species">Especie</label>
+            <input type="text" id="filter-species" placeholder="Ej: Human, Alien...">
+          </div>
+
+          <!-- Filtro: Type -->
+          <div class="form-group">
+            <label for="filter-type">Tipo</label>
+            <input type="text" id="filter-type" placeholder="Ej: Parasite, Clone...">
+          </div>
+
+          <!-- Filtro: Gender -->
+          <div class="form-group">
+            <label for="filter-gender">Género</label>
+            <input type="text" id="filter-gender" placeholder="female, male, genderless...">
+          </div>
+        </div>
+
+        <!-- Botón para enviar filtros -->
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">
+            Buscar con Filtros
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Contenedor para estados de carga -->
+    <div id="loading-container" class="loading-message hidden">
+      Cargando personajes...
+    </div>
+
+    <!-- Contenedor para mensajes de error -->
+    <div id="error-container" class="hidden">
+      <!-- Se inyecta la tarjeta de error mediante JavaScript -->
+    </div>
+
+    <!-- Grid de resultados -->
+    <main>
+      <div id="characters-container" class="characters-grid">
+        <!-- Tarjetas cargadas dinámicamente -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Lógica de control en JavaScript -->
+  <script src="rickandmorty.js" defer></script>
+</body>
+</html>
